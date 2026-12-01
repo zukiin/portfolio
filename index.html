@@ -7,13 +7,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('zn-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
 :root{
   --night:#f6f3fb; --deep:#ece6f7; --dusk:#d9d0ec; --moon:#2a2347; --mist:#5f5780; --lamp:#6f5cc0;
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
   --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
+  --on-accent:#ffffff; --miss:#b4454f; --hit:#2f7d55;
+  --miss-bg:rgba(180,69,79,.10); --found-bg:rgba(111,92,192,.10); --hit-bg:rgba(47,125,85,.10);
 }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --night:#130f23; --deep:#1b1631; --dusk:#2a2347; --moon:#efeaf8; --mist:#a9a1c4; --lamp:#c9b6f2;
+  --on-accent:#1a1230; --miss:#e58a8a; --hit:#86d3a3;
+  --miss-bg:rgba(229,138,138,.12); --found-bg:rgba(201,182,242,.14); --hit-bg:rgba(134,211,163,.12);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --night:#130f23; --deep:#1b1631; --dusk:#2a2347; --moon:#efeaf8; --mist:#a9a1c4; --lamp:#c9b6f2;
+  --on-accent:#1a1230; --miss:#e58a8a; --hit:#86d3a3;
+  --miss-bg:rgba(229,138,138,.12); --found-bg:rgba(201,182,242,.14); --hit-bg:rgba(134,211,163,.12);
+  color-scheme:dark}
+.themebtn{font:inherit;color:var(--mist);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.themebtn:hover{color:var(--moon)}
 html{scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--night);color:var(--moon);font:400 1.0625rem/1.65 var(--sans)}
@@ -31,7 +46,7 @@ h1{font:400 clamp(1.9rem,4.6vw,3.25rem)/1.04 var(--serif);margin:3rem 0 1.5rem;m
 .lede{font-size:1.2rem;color:var(--mist);max-width:36rem;margin:0 0 2rem}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem}
 .btn{display:inline-block;padding:.8rem 1.4rem;border-radius:2px;text-decoration:none;font-weight:600;border:1px solid var(--mist);color:var(--moon);background:transparent;cursor:pointer;font-family:inherit;font-size:1rem}
-.btn.main{background:var(--lamp);border-color:var(--lamp);color:#ffffff}
+.btn.main{background:var(--lamp);border-color:var(--lamp);color:var(--on-accent)}
 .btn:hover{filter:brightness(1.1)}
 .stack{margin-top:2.5rem;color:var(--mist);font-size:.95rem;max-width:40rem}
 section{padding:5rem 0}
@@ -150,9 +165,14 @@ footer{padding:2.5rem 0 3.5rem;color:var(--mist);font-size:.95rem;border-top:1px
 </main>
 
 <footer>
-  <div class="wrap">Zuki Nkalitshana &middot; Cape Town, South Africa &middot; <a href="mailto:zukinkalitshana@gmail.com">zukinkalitshana@gmail.com</a></div>
+  <div class="wrap">Zuki Nkalitshana &middot; Cape Town, South Africa &middot; <a href="mailto:zukinkalitshana@gmail.com">zukinkalitshana@gmail.com</a> &middot; <button type="button" id="theme" class="themebtn">Dark mode</button></div>
 </footer>
 
+<script>(function(){var r=document.documentElement,b=document.getElementById('theme');if(!b)return;
+function cur(){var t=r.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function label(){b.textContent=cur()==='dark'?'Light mode':'Dark mode';}
+b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('zn-theme',n)}catch(e){}label();});
+label();})();</script>
 <script>
 (function(){
   document.getElementById('f').addEventListener('submit',function(e){
